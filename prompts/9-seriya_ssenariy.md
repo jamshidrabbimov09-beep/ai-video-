@@ -16,8 +16,11 @@ Ispaniyalik elchi Samarqandga yetib keldi. Lekin u kelishidan oldin Temur shahar
 **B (8-20 s, zarba)**
 Ming to'rt yuz to'rtinchi yil, yoz. Temur uzoq yurishdan qaytib, o'zi yo'qligida qurilgan katta jome masjidiga qaraydi. Eshigi unga kichik va tor ko'rinadi. "Buzing! Kattaroq va kengroq qilib qayta quring!" Qurilishni noto'g'ri hisoblagan amaldor esa bog'lab qo'yiladi.
 
-**B2 (20-32 s, "Oldingi qismda": 8-qismdan 3 ta sepiya kadr + bosh savol)**
-Oldingi qismda Temur Anqarada Usmonli sultoni Boyazidni asir oldi. Endi u g'olib bo'lib Samarqandga qaytgan. Elchi bu yerda ko'p dabdabani ko'radi. Lekin bu dabdaba ortida Temur yangi urush tayyorlayotgan edi. Kimga qarshi?
+**B2 (20-26 s, ESLATMA OVOZSIZ, VIDEO BILAN: 8-qism videosidan 3 ta haqiqiy bo'lak, o'z ovozi bilan, sepiya, tepada "8-QISMDA")**
+(Ovoz yozilmaydi. 8-qismdan: "Bu — Usmonli sultoni Boyazid" ~1.5 s, Temur to'n kiydiradi ~1.5 s, "Senga yaxshilikdan boshqa hech narsa qilmayman" ~2 s.)
+
+**B3 (26-34 s, bosh savol)**
+Endi Temur g'olib bo'lib Samarqandda. Elchi bu yerda ko'p dabdabani ko'radi. Lekin bu dabdaba ortida Temur yangi urush tayyorlayotgan edi. Kimga qarshi?
 
 **C (25-45 s, burilish 1: hukm)**
 Temur avval o'z yurtini tekshiradi. U yo'qligida Samarqand devonini boshqargan ikki katta kotib yomon ish qilgan edi. Temur ikkalasini dorga osishni buyuradi. Hukm to'y kuni ijro etiladi.
