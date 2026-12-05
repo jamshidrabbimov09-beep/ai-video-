@@ -1,305 +1,159 @@
-# 9-qism: rasm promptlari (30 ta) va Veo 3 harakat promptlari
+# 9-qism v2: 15 ta rasm + muqova, 15 ta Veo klip (+ ko'prik klipi)
 
-Fayl nomlari: q01.jpg ... q30.jpg (oxirgisi muqova). Referenslar: T = Temur (`video/public/p1img/i04.jpg`), E = elchi (`video/public/p8img/p32.jpg`). Avval T, keyin E.
-1-kadr (ko'prik) uchun 8-qismning p32 rasmi va eslatma uchun 8-qism videosi ishlatiladi: ular uchun prompt kerak emas.
-Veo: har rasmni 'rasmdan video' qilib, `9-seriya_veo.md` dagi promptni qo'ying (harakat + tovush). Veo tovushi qoladi, nutq va musiqasiz.
+Fayl nomlari: q01 ... q16 (q16 = muqova). T = Temur yangi portreti, E = elchi portreti (`prompts/9-seriya_elchi_portret.md`). Avval T, keyin E.
 
-## q01 (blok A, referens: E)
+## q01 — B: Buzing! (referens: T)
 Rasm:
 ```
-the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, a gold chain on his chest) stands in a dusty Samarkand street and looks up in surprise at a huge mosque being torn down, workers on scaffolding, bricks and dust falling. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) stands before the tall blue-tiled portal of a great new Friday mosque in Samarkand, looking at its small narrow entrance door, frowning, courtiers and master builders behind him. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Slow push-in towards the ambassador's face, dust drifting in the sunlight, workers moving in the background. Cinematic, smooth, realistic motion, no text, no camera shake.
+Temur looks at the narrow door, his face darkens, he raises his arm, points and shouts a command; the courtiers bow in fear. Slow push-in. Cinematic, smooth realistic motion, no text, no camera shake. Audio: a short angry shout, gasps, wind; no speech, no dialogue, no music.
 ```
 
-## q02 (blok B, referens: T)
+## q02 — B: buzish, amaldor (referens: -)
 Rasm:
 ```
-the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) stands before the tall new portal of a great Friday mosque of blue tiles in Samarkand, looking up, frowning, courtiers behind him. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+Workers pull down the upper part of a blue-tiled mosque portal with long ropes, bricks and tiles crash down in dust; in the foreground two guards bind the wrists of a frightened official in a white turban. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Slow tilt up from Temur's face to the huge blue-tiled portal, light wind moving the robes. Cinematic, smooth, realistic motion, no text, no camera shake.
+Ropes tighten and bricks crash down in a burst of dust, then the camera pans to the guards tying the frightened official's wrists. Cinematic, smooth realistic motion, no text, no camera shake. Audio: ropes creaking, bricks crashing, rope tightening, frightened breathing; no speech, no dialogue, no music.
 ```
 
-## q03 (blok B, referens: -)
+## q03 — B3: g'olib Samarqandda (referens: T)
 Rasm:
 ```
-The entrance door at the bottom of a huge blue-tiled mosque portal looks small and narrow, nervous master builders in turbans standing beside it, summer sun. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) rides in triumph through a Samarkand street of blue domes, crowds cheering, banners, flower petals in the air, golden afternoon light. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Slow dolly forward towards the narrow door, builders shifting nervously. Cinematic, smooth, realistic motion, no text, no camera shake.
+Tracking shot beside Temur's horse, the crowd waves, petals float down, Temur nods calmly. Cinematic, smooth realistic motion, no text, no camera shake. Audio: cheering crowd, hooves on stone, drums; no speech, no dialogue, no music.
 ```
 
-## q04 (blok B, referens: T)
+## q04 — B3: elchi sovg'a beradi (referens: TE)
 Rasm:
 ```
-Close-up of the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) pointing with his whole arm and shouting a command, anger in his face, courtiers bowing in fear. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+In a garden pavilion with tiled columns, the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, gold chain) bows and presents gifts of rich cloth and silver vessels to the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) seated on cushions. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Temur raises his arm and points, his mouth opening in a shout, quick small camera push-in. Cinematic, smooth, realistic motion, no text, no camera shake.
+The ambassador bows deeply, servants unfold the shining cloth, Temur looks at him with a calm, unreadable face. Gentle arc. Cinematic, smooth realistic motion, no text, no camera shake. Audio: rustle of silk, garden birds, fountain; no speech, no dialogue, no music.
 ```
 
-## q05 (blok B, referens: -)
+## q05 — B3: yangi urush, kimga? (referens: T)
 Rasm:
 ```
-Workers pulling down the upper part of a mosque portal with long ropes, bricks and tiles crashing down, a cloud of dust, Samarkand. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+Night: the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) alone over a large parchment map on a low table lit by candles, his finger resting on the far east, secret thoughts. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Ropes tighten, bricks fall and dust bursts outward, camera slowly pulls back. Cinematic, smooth, realistic motion, no text, no camera shake.
+Candle flames flicker, the camera pushes in as his finger slides slowly east across the map, then up to his eyes. Cinematic, smooth realistic motion, no text, no camera shake. Audio: candle crackle, night insects, map paper rustle; no speech, no dialogue, no music.
 ```
 
-## q06 (blok B, referens: -)
+## q06 — C: kotiblar hukmi (referens: T)
 Rasm:
 ```
-Two guards bind the wrists of a frightened official in a white turban and a rich robe with rope, the mosque construction behind him. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+In a madrasa courtyard the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) questions two kneeling senior scribes in white turbans with open account books, guards behind them. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Guards tighten the rope, the official looks around in panic, slight handheld feel. Cinematic, smooth, realistic motion, no text, no camera shake.
+Temur speaks without moving, one scribe trembles and lowers his head, the camera pushes in to their terrified faces. Cinematic, smooth realistic motion, no text, no camera shake. Audio: pages turning, heavy breathing, wind; no speech, no dialogue, no music.
 ```
 
-## q07 (blok B3, referens: T)
+## q07 — D: Konigil, ulkan chodir (referens: -)
 Rasm:
 ```
-the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) rides in triumph through a Samarkand street, crowds cheering, banners, petals thrown, golden afternoon light. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+Aerial view of the Konigil meadow near Samarkand: a huge city of tents along a river, autumn trees, and in the centre a gigantic twelve-sided tent of red wool with gilded poles. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Tracking shot alongside Temur's horse, crowds waving, petals floating. Cinematic, smooth, realistic motion, no text, no camera shake.
+Slow aerial glide forward over the tent city towards the giant red twelve-sided tent, flags waving. Cinematic, smooth realistic motion, no text, no camera shake. Audio: distant festive crowd, river, flags flapping; no speech, no dialogue, no music.
 ```
 
-## q08 (blok B3, referens: TE)
+## q08 — D: ichi, Ulug'bek (referens: T)
 Rasm:
 ```
-In a garden pavilion with tiled columns, the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, a gold chain on his chest) bows and presents gifts of rich cloth and silver vessels to the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) seated on cushions. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+Inside the gigantic tent: velvet walls, twelve gold-covered columns, guests on carpets; in front a 10-year-old prince (young Ulugh Beg) in gold brocade and a small white turban, the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) on a throne behind him. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-The ambassador bows slowly, servants unfold the cloth, gentle camera arc around them. Cinematic, smooth, realistic motion, no text, no camera shake.
+Dolly forward between the golden columns to the boy, who looks up and smiles shyly; Temur watches proudly behind him. Cinematic, smooth realistic motion, no text, no camera shake. Audio: murmur of thousands, soft festive strings far away; no speech, no dialogue, no music.
 ```
 
-## q09 (blok B3, referens: T)
+## q09 — D: jirafa, tuyaqushlar (referens: -)
 Rasm:
 ```
-Night: the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) alone over a large parchment map on a low table lit by candles, his finger resting on the far east, secret thoughts. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+An Egyptian envoy in Mamluk robes leads a tall giraffe across the festive meadow, ostriches running behind it, the crowd staring in amazement. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Candle flames flicker, slow push-in to Temur's eyes as his finger slides east on the map. Cinematic, smooth, realistic motion, no text, no camera shake.
+The giraffe walks calmly towards the camera, ostriches run past, children laugh and point. Cinematic, smooth realistic motion, no text, no camera shake. Audio: crowd gasps, children laughing, hooves on grass; no speech, no dialogue, no music.
 ```
 
-## q10 (blok C, referens: T)
+## q10 — D: fillar, tangalar (referens: -)
 Rasm:
 ```
-In a madrasa courtyard the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) sits and questions two kneeling senior scribes in white turbans with open account books, guards around. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+Elephants dressed for a feast with embroidered silk cloths and bells stand before the great tent while gold and silver coins rain down over the cheering crowd like autumn leaves. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Slow push-in, one scribe trembles and lowers his head, pages of the book move in the wind. Cinematic, smooth, realistic motion, no text, no camera shake.
+The elephants lift their trunks, then slow motion: coins tumble and glitter as they fall, hands reach up. Cinematic, smooth realistic motion, no text, no camera shake. Audio: elephant trumpet, bells, coins clinking, cheering; no speech, no dialogue, no music.
 ```
 
-## q11 (blok C, referens: -)
+## q11 — E: elchi to'yda (referens: E)
 Rasm:
 ```
-Close-up of the terrified faces of two senior scribes in white turbans, sweat on their foreheads, guards' hands on their shoulders. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, gold chain) sits among foreign envoys on carpets inside the golden tent, looking around in wonder, servants approach him with a gold-woven robe and a golden belt. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Very slow push-in, the scribes swallow and glance at each other. Cinematic, smooth, realistic motion, no text, no camera shake.
+The ambassador looks up at the golden columns, then servants place the gold-woven robe on his shoulders. Cinematic, smooth realistic motion, no text, no camera shake. Audio: feast murmur, rustle of brocade; no speech, no dialogue, no music.
 ```
 
-## q12 (blok C, referens: -)
+## q12 — F: hech kim ichmasin! (referens: T)
 Rasm:
 ```
-At dawn, at the far edge of a festive meadow full of tents, two empty wooden gallows stand as dark silhouettes, ravens on them, mist. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) on a throne in the great tent raises his hand: the music stops, guests freeze, cups lowered, sudden silence. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Static wide shot, mist drifting, a raven takes off. Cinematic, smooth, realistic motion, no text, no camera shake.
+Temur slowly raises his hand, the guests freeze and turn to him, the camera pushes in to his stern face. Cinematic, smooth realistic motion, no text, no camera shake. Audio: music stops abruptly, silence, a cup set down; no speech, no dialogue, no music.
 ```
 
-## q13 (blok D, referens: -)
+## q13 — F: qo'shin, aravalar, elchilar ketadi (referens: E)
 Rasm:
 ```
-Aerial view of the Konigil meadow near Samarkand: a huge city of white and coloured tents along a river, autumn trees, banners, thousands of people. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+Thousands of carts loaded with grain leave Samarkand on a dusty road, soldiers counted by officers with notebooks, and the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, gold chain) with other envoys rides out of the tiled city gate, looking back. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Slow aerial glide forward over the tent city, banners waving. Cinematic, smooth, realistic motion, no text, no camera shake.
+Aerial pull-back over the endless column of carts and soldiers, then the ambassador at the gate turns his head back. Cinematic, smooth realistic motion, no text, no camera shake. Audio: cart wheels creaking, marching feet, hooves, wind; no speech, no dialogue, no music.
 ```
 
-## q14 (blok D, referens: -)
+## q14 — G: Xitoy; qulash bo'lmasin (referens: T)
 Rasm:
 ```
-A 10-year-old Timurid prince (young Ulugh Beg) in a festive gold brocade robe and small white turban, shy proud smile, wedding lanterns behind him. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) stands over a large map, his hand moving east across mountains and deserts towards China; behind him through the tent opening, worried old people pray at dusk. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-The boy looks up and smiles, lanterns sway softly, slow push-in. Cinematic, smooth, realistic motion, no text, no camera shake.
+His hand slides east across the map, then rack focus to the praying elders in the dusk behind him. Cinematic, smooth realistic motion, no text, no camera shake. Audio: map rustle, quiet murmured prayers, distant drums; no speech, no dialogue, no music.
 ```
 
-## q15 (blok D, referens: -)
+## q15 — H: keyingi qism (referens: T)
 Rasm:
 ```
-A gigantic twelve-sided tent of red wool with gilded poles and silk ropes on a green meadow, crowds arriving, festive flags. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
+A blizzard on a frozen steppe: a huge army column marches in deep snow, the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) on horseback wrapped in heavy furs at its head, grim. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
 Veo:
 ```
-Slow upward crane shot revealing the full size of the tent. Cinematic, smooth, realistic motion, no text, no camera shake.
+Snow blows across the frame, the column moves slowly forward, camera low in the snow. Cinematic, smooth realistic motion, no text, no camera shake. Audio: howling blizzard wind, hooves in snow; no speech, no dialogue, no music.
 ```
 
-## q16 (blok D, referens: -)
+## q16 — muqova (referens: T)
 Rasm:
 ```
-Inside the gigantic tent: velvet walls, twelve gold-covered columns, thousands of guests on carpets, golden light, musicians. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Slow dolly forward between the golden columns, guests turning their heads. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q17 (blok D, referens: -)
-Rasm:
-```
-An Egyptian envoy in Mamluk robes and turban leads a tall giraffe across the festive meadow, the crowd staring in amazement. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-The giraffe walks forward calmly, its neck swaying, people step back and point. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q18 (blok D, referens: -)
-Rasm:
-```
-Nine ostriches run across the festive meadow among the tents, children laughing and chasing them, guards smiling. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Ostriches run past the camera, children chase them, dust kicked up. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q19 (blok D, referens: -)
-Rasm:
-```
-War elephants dressed for a feast with embroidered silk cloths, gilded howdahs and bells, standing in a row before the great tent. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-The elephants sway and lift their trunks, bells and tassels swinging. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q20 (blok D, referens: -)
-Rasm:
-```
-Gold and silver coins showered from above over a cheering crowd at a feast, coins falling like autumn leaves, golden backlight. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Slow motion: coins tumble and glitter as they fall, hands reach up. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q21 (blok E, referens: E)
-Rasm:
-```
-the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, a gold chain on his chest) sits among foreign envoys on carpets inside the great tent, looking around in wonder at the splendour, golden light. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Slow arc around the ambassador as he looks up at the golden columns. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q22 (blok E, referens: E)
-Rasm:
-```
-Servants place a gold-woven robe and a golden belt on the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, a gold chain on his chest), other envoys in the background receiving robes too. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-The robe is lifted onto his shoulders, the gold thread glints, gentle push-in. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q23 (blok F, referens: T)
-Rasm:
-```
-the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) on a throne in the great tent raises his hand: the music stops, guests freeze, cups lowered, sudden silence. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Temur slowly raises his hand, the guests stop and turn towards him, camera pushes in. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q24 (blok F, referens: -)
-Rasm:
-```
-Officers with notebooks count long lines of soldiers on a parade field, banners with horse-tail standards, autumn. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Slow lateral tracking shot along the lines of soldiers, officers writing. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q25 (blok F, referens: -)
-Rasm:
-```
-Thousands of carts loaded with sacks of grain in a long column leaving Samarkand on a dusty road, oxen and camels. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Slow aerial pull-back revealing the endless column of carts. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q26 (blok F, referens: E)
-Rasm:
-```
-the man from the second reference image (the Castilian ambassador, about 40, short dark beard, black velvet doublet and cloak, flat black hat, a gold chain on his chest) and other envoys ride out of a great tiled city gate of Samarkand, the ambassador looking back over his shoulder. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-The riders move away from camera through the gate, the ambassador turns his head back. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q27 (blok G, referens: T)
-Rasm:
-```
-the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) stands over a large map, his hand moving east across mountains and deserts towards China, determined face, candlelight. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Close push-in on the hand sliding east across the map, then tilt up to Temur's eyes. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q28 (blok G, referens: -)
-Rasm:
-```
-At dusk, old men and women in a Samarkand street pray with raised palms, looking worried towards the glowing festive tents in the distance. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Slow push-in on the praying elders, lanterns flicker in the distance. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q29 (blok H, referens: T)
-Rasm:
-```
-A blizzard on a frozen steppe: a huge army column marches in deep snow, the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques) on horseback wrapped in heavy furs at its head, grim. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-Snow blows across the frame, the column moves slowly forward, camera low in the snow. Cinematic, smooth, realistic motion, no text, no camera shake.
-```
-
-## q30 (blok cover, referens: T)
-Rasm:
-```
-Cover: close-up portrait of the man from the first reference image (Temur, about 68 years old, beard almost white, rounded brimless black felt cap with no brim, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques), stern commanding face, his hand raised in an order, a half-demolished blue mosque portal and dust behind him, empty space at the top and bottom for a title. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no European crowns, no gore, vertical 9:16.
-```
-Veo:
-```
-(muqova: video kerak emas) Cinematic, smooth, realistic motion, no text, no camera shake.
+Cover: close-up portrait of the man from the first reference image (Amir Temur, about 68, grey-white beard, rounded brimless black felt cap, dark crimson silk robe with a gold-embroidered collar, leather belt with gold plaques), stern commanding face, his hand raised in an order, a half-demolished blue mosque portal and dust behind him, empty space at the top and bottom for a title. Cinematic photorealistic film still, year 1404, Samarkand, Timurid empire, historically accurate clothing and architecture, soft natural light, rich colours, readable shadows, shallow depth of field, film grain, no text, no modern objects, no firearms, no crowns, no gore, vertical 9:16.
 ```
