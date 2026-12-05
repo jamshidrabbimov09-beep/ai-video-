@@ -326,3 +326,15 @@ words, and list the hard names for the user to listen for.
 - Lessons: images sent while Claude is mid-turn are NOT saved to disk: ask the user to send images only after a reply, or as a ZIP.
   A missing image file makes the Remotion render fail late (check every shot file exists before rendering).
 - Creative Claw: 5 credits left.
+
+## Part 9 "Elchi va to'y" (2026-12-05, cloud) — FIRST ALL-VIDEO PART
+- Veo 3 clips by the user (Flow Pro): `public/v9/N.mp4`, N = the user's image number (0 = bridge from Part 8 p32). Prompts one per file
+  `prompts/9-veo/N.txt`; images `public/p9img/` (cover r07). Temur face: new reference from Gerasimov's reconstruction (`prompts/temur_yuz_reference.md`,
+  user's "Older man wearing..." portrait), envoy portrait from p32.
+- Voice `public/audio9/all_raw.mp3` (116 s; text `prompts/9-seriya_elevenlabs_v2.md`, all g' words replaced). Creative Claw credits gone: sentence
+  times from local faster-whisper medium (`edit/whisper9_words.json`, Uzbek spelling unusable, times good), script text spread inside segments.
+- `edit/edit_p9.py`: trims + scales clips (lanczos 720->1080 + unsharp: looked better than Real-ESRGAN from 360), recap = 3 real pieces of the
+  Part 8 export with their own sound, sepia, voice gap inserted; Veo sound on its own track `edit/veo9.wav` (ducked under the voice);
+  `src/Part9.tsx` (OffthreadVideo shots, Bridge, RecapTag, Timeline, Countdown "5 OY"); `edit/build_part9.sh` (more voice reverb, as asked).
+- Export `video/exports/part9_elchi_va_toy_1080p*.mp4` (128 s, ~82 MB, -14 LUFS). Cover `instagram/cover_part9.png` ("BUZING!"), caption `instagram/post_part9.md`.
+- Next: Part 10 "Oxirgi yurish" (winter 1404-05, Otrar, death 17/18 Feb 1405), then 11 Shohruh and Ulug'bek. Same all-video workflow.
