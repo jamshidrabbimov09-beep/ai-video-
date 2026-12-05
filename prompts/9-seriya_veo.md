@@ -12,7 +12,7 @@
 
 5. (B3: yangi urush, kimga?) Candle flames flicker, the camera pushes in as his finger slides slowly east across the map, then up to his eyes. Cinematic, smooth realistic motion, no text, no camera shake. Audio: candle crackle, night insects, map paper rustle; no speech, no dialogue, no music.
 
-6. (C: kotiblar hukmi) Temur speaks without moving, one scribe trembles and lowers his head, the camera pushes in to their terrified faces. Cinematic, smooth realistic motion, no text, no camera shake. Audio: pages turning, heavy breathing, wind; no speech, no dialogue, no music.
+6. (C: kotiblar hukmi) Temur stares at them silently, one scribe trembles and lowers his head, the camera pushes in to their terrified faces. Cinematic, smooth realistic motion, no text, no camera shake. Audio: pages turning, heavy breathing, wind; no speech, no dialogue, no music.
 
 7. (D: Konigil, ulkan chodir) Slow aerial glide forward over the tent city towards the giant red twelve-sided tent, flags waving. Cinematic, smooth realistic motion, no text, no camera shake. Audio: distant festive crowd, river, flags flapping; no speech, no dialogue, no music.
 

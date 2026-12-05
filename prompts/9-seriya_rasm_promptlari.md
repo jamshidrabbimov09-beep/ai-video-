@@ -59,7 +59,7 @@ In a madrasa courtyard the man from the first reference image (Amir Temur, about
 ```
 Veo:
 ```
-Temur speaks without moving, one scribe trembles and lowers his head, the camera pushes in to their terrified faces. Cinematic, smooth realistic motion, no text, no camera shake. Audio: pages turning, heavy breathing, wind; no speech, no dialogue, no music.
+Temur stares at them silently, one scribe trembles and lowers his head, the camera pushes in to their terrified faces. Cinematic, smooth realistic motion, no text, no camera shake. Audio: pages turning, heavy breathing, wind; no speech, no dialogue, no music.
 ```
 
 ## q07 — D: Konigil, ulkan chodir (referens: -)

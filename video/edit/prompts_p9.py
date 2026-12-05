@@ -23,7 +23,7 @@ P = [  # (ssenariy bloki, referens, rasm prompti, Veo harakat prompti, Veo tovus
  ("B3: yangi urush, kimga?", "T", f"Night: {T} alone over a large parchment map on a low table lit by candles, his finger resting on the far east, secret thoughts.",
   "Candle flames flicker, the camera pushes in as his finger slides slowly east across the map, then up to his eyes.", "candle crackle, night insects, map paper rustle"),
  ("C: kotiblar hukmi", "T", f"In a madrasa courtyard {T} questions two kneeling senior scribes in white turbans with open account books, guards behind them.",
-  "Temur speaks without moving, one scribe trembles and lowers his head, the camera pushes in to their terrified faces.", "pages turning, heavy breathing, wind"),
+  "Temur stares at them silently, one scribe trembles and lowers his head, the camera pushes in to their terrified faces.", "pages turning, heavy breathing, wind"),
  ("D: Konigil, ulkan chodir", "-", "Aerial view of the Konigil meadow near Samarkand: a huge city of tents along a river, autumn trees, and in the centre a gigantic twelve-sided tent of red wool with gilded poles.",
   "Slow aerial glide forward over the tent city towards the giant red twelve-sided tent, flags waving.", "distant festive crowd, river, flags flapping"),
  ("D: ichi, Ulug'bek", "T", f"Inside the gigantic tent: velvet walls, twelve gold-covered columns, guests on carpets; in front a 10-year-old prince (young Ulugh Beg) in gold brocade and a small white turban, {T} on a throne behind him.",
