@@ -74,7 +74,7 @@ P = [  # (blok, referens, rasm prompti, Veo harakat prompti)
 md = [f"# 9-qism: rasm promptlari ({len(P)} ta) va Veo 3 harakat promptlari\n",
       "Fayl nomlari: q01.jpg ... q%02d.jpg (oxirgisi muqova). Referenslar: T = Temur (`video/public/p1img/i04.jpg`), E = elchi (`video/public/p8img/p32.jpg`). Avval T, keyin E." % len(P),
       "1-kadr (ko'prik) uchun 8-qismning p32 rasmi va eslatma uchun 8-qism videosi ishlatiladi: ular uchun prompt kerak emas.",
-      "Veo: har rasmni 'rasmdan video' qilib, pastdagi harakat promptini qo'ying; ovozini o'chiramiz (dublyaj bizniki).\n"]
+      "Veo: har rasmni 'rasmdan video' qilib, `9-seriya_veo.md` dagi promptni qo'ying (harakat + tovush). Veo tovushi qoladi, nutq va musiqasiz.\n"]
 for i, (b, r, p, v) in enumerate(P, 1):
     md += [f"## q{i:02d} (blok {b}, referens: {r})", "Rasm:", "```", f"{p} {SUF}", "```", "Veo:", "```", v + " Cinematic, smooth, realistic motion, no text, no camera shake.", "```", ""]
 open(os.path.join(ROOT, 'prompts/9-seriya_rasm_promptlari.md'), 'w', encoding='utf-8').write("\n".join(md))
@@ -88,7 +88,9 @@ for a in range(0, len(P), 5):
     pk += [f"{a + i}. {p} {SUF}\n" for i, (_, _, p, _) in enumerate(grp, 1)]
     pk += ["```", ""]
 open(os.path.join(ROOT, 'prompts/9-seriya_flow_paketlar.md'), 'w', encoding='utf-8').write("\n".join(pk))
-vv = ["# 9-qism: Veo 3 harakat promptlari (rasm raqami = q raqami). Ovozni o'chirib yuklab oling.\n"]
-vv += [f"{i}. {v} Cinematic, smooth, realistic motion, no text, no camera shake.\n" for i, (_, _, _, v) in enumerate(P[:-1], 1)]
+vv = ["# 9-qism: Veo 3 harakat + tovush promptlari (rasm raqami = q raqami).\nVeo'ning o'z tovushi (jang, olomon, shamol, tuyoq) QOLADI, nutq va musiqasiz; hikoyachi ovozi va gapiruvchi odamlar alohida (foydalanuvchi, 2026-12-05).\n",
+      "0. (KO'PRIK, boshlang'ich kadr: 8-qism p32.jpg) The ambassador on horseback rides slowly forward towards the camera in front of the great tiled gate of Samarkand, his retinue behind him, banners moving in the wind, he looks up in wonder. Cinematic, smooth, realistic motion, no text, no camera shake. Audio: hooves on stone, wind, distant city murmur; no speech, no dialogue, no music.\n"]
+SND = {1: 'dust, falling bricks, distant hammering, street murmur', 2: 'wind, distant city sounds', 3: 'quiet nervous murmur, wind', 4: 'a short sharp shout of command, gasps of courtiers', 5: 'ropes creaking, bricks crashing, dust rush', 6: 'rope tightening, frightened breathing', 7: 'cheering crowd, hooves on stone, drums', 8: 'soft rustle of silk, garden birds, fountain', 9: 'candle crackle, night insects', 10: 'pages turning, wind in the courtyard', 11: 'heavy breathing, silence', 12: "wind, a raven's caw", 13: 'distant festive crowd, river, wind', 14: 'festive music far away, lanterns creaking', 15: 'flags flapping, crowd murmur', 16: 'murmur of thousands, soft string music far away', 17: 'crowd gasps, giraffe hooves on grass', 18: 'children laughing, ostrich footsteps', 19: 'elephant trumpet, bells jingling', 20: 'coins clinking and falling, cheering', 21: 'murmur of the feast, soft music far away', 22: 'rustle of brocade, quiet voices', 23: 'music stops abruptly, silence, a cup set down', 24: 'marching feet, banners flapping', 25: 'cart wheels creaking, oxen, wind', 26: 'hooves on stone, wind through the gate', 27: 'candle crackle, map paper rustle', 28: 'quiet murmured prayers, distant festive drums', 29: 'howling blizzard wind, hooves in snow'}
+vv += [f"{i}. {v} Cinematic, smooth, realistic motion, no text, no camera shake. Audio: {SND[i]}; no speech, no dialogue, no music.\n" for i, (_, _, _, v) in enumerate(P[:-1], 1)]
 open(os.path.join(ROOT, 'prompts/9-seriya_veo.md'), 'w', encoding='utf-8').write("\n".join(vv))
 print(len(P))

@@ -2,7 +2,7 @@
 
 Fayl nomlari: q01.jpg ... q30.jpg (oxirgisi muqova). Referenslar: T = Temur (`video/public/p1img/i04.jpg`), E = elchi (`video/public/p8img/p32.jpg`). Avval T, keyin E.
 1-kadr (ko'prik) uchun 8-qismning p32 rasmi va eslatma uchun 8-qism videosi ishlatiladi: ular uchun prompt kerak emas.
-Veo: har rasmni 'rasmdan video' qilib, pastdagi harakat promptini qo'ying; ovozini o'chiramiz (dublyaj bizniki).
+Veo: har rasmni 'rasmdan video' qilib, `9-seriya_veo.md` dagi promptni qo'ying (harakat + tovush). Veo tovushi qoladi, nutq va musiqasiz.
 
 ## q01 (blok A, referens: E)
 Rasm:
