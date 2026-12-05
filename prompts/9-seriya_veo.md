@@ -1,4 +1,7 @@
-# 9-qism: Veo 3 harakat promptlari (rasm raqami = q raqami). Ovozni o'chirib yuklab oling.
+# 9-qism: Veo 3 harakat promptlari (rasm raqami = q raqami). HAMMA KADR VIDEO (foydalanuvchi, 2026-12-05: @historyofuzb uslubi).
+Ovozni o'chirib yuklab oling. Har klip 8 s; montajda eng yaxshi 3-4 soniyasini olaman.
+
+0. (KO'PRIK, boshlang'ich kadr: 8-qism `video/public/p8img/p32.jpg`) The ambassador on horseback rides slowly forward towards the camera in front of the great tiled gate of Samarkand, his retinue behind him, banners moving in the wind, he looks up in wonder. Cinematic, smooth, realistic motion, no text, no camera shake.
 
 1. Slow push-in towards the ambassador's face, dust drifting in the sunlight, workers moving in the background. Cinematic, smooth, realistic motion, no text, no camera shake.
 

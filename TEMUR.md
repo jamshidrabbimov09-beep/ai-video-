@@ -32,6 +32,9 @@ u CLAUDE.md da alohida turadi, Temur ishida unga tegilmaydi va uning qoidalari T
   hikoyachi "Oldingi qismda..." demaydi. 12-soniyadan keyin; har qismda shunday; (3) boshida doimiy vaqt chizig'i 1336 —●— 1405 (overlay 'timeline', year);
   (4) oxirida "TEMURNING UMRIGA ... QOLGAN EDI" hisobi (overlay 'countdown'; Temur 17/18 fevral 1405 vafot, Manz 73);
   (5) taglavhada "N-1-qism «...»ning davomi" qatori. Komponentlar `src/Part8.tsx` (Timeline, Countdown, Hook).
+- VIDEO USLUBI (foydalanuvchi, 2026-12-05, 9-qismdan): @historyofuzb kabi HAMMA kadr video (Veo 3, Gemini obunasi). Tartib:
+  Flow'da rasm (Nano Banana, referenslar bilan) -> Veo 3 "rasmdan video" 8 s, ovozsiz -> Claude montaj (3-4 s dan kesadi), dublyaj,
+  subtitr, musiqa, effektlar. Promptlar `prompts/N-seriya_veo.md`. Statik rasm faqat zarurat bo'lsa.
 - HAR YAKSHANBA: oxirgi 7 qismdan eng yaxshi 2 tasi nimasi bilan ajralganini yozish, keyingi haftada takrorlash.
 - Qismlar tartibi (Claude taklifi, 2026-11-20): 8 Anqara 1402 (Boyazid asirligi), 9 Klavixo Samarqandda 1404, 10 Samarqand qurilishi,
   11 shaxsiy qarorlar (shaxmat, ilm davralari: Yazdiy/Manzda tekshirish kerak), 12 oxirgi yurish 1404-1405 (Manz 73: kuz 1404 O'trorga,
