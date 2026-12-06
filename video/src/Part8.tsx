@@ -342,9 +342,10 @@ const renderOver = (o: Over) => {
   }
 };
 
-export const Part8: React.FC = () => {
+export const Part8: React.FC<{nosub?: boolean}> = ({nosub}) => {
   const shots = edit.shots as Shot[];
-  const over = edit.over as Over[];
+  // nosub: Part 9's recap re-renders pieces of Part 8 without subtitles and without the question/subscribe cards
+  const over = (edit.over as Over[]).filter((o) => !nosub || !['sub', 'q', 'subend', 'countdown', 'tag', 'timeline', 'hook'].includes(o.k));
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {shots.map((s, i) => {

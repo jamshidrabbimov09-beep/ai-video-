@@ -30,7 +30,7 @@ const MV: Record<string, Mv> = {
 };
 const XF = 12; // soft cross-dissolve length (frames)
 
-type Shot = {t0: number; t1: number; src: string; rec?: number; img?: string; mv?: string; tr?: string; grade?: string};
+type Shot = {t0: number; t1: number; src: string; rec?: number; black?: number; img?: string; mv?: string; tr?: string; grade?: string};
 type Over = {k: string; t0: number; t1: number; text?: string; sub?: string; sub_t?: number};
 
 /* Part 9 (2026-12-05): every shot is a Veo 3 video clip (public/v9u, trimmed and scaled to 1080x1920 by edit/edit_p9.py), with a
@@ -40,10 +40,11 @@ const ShotView: React.FC<{s: Shot; T: number}> = ({s, T}) => {
   const dur = Math.max(1, f(s.t1) - f(s.t0) + T);
   const z = s.rec ? 1.0 : interpolate(fr, [0, dur], [1.0, 1.035], {extrapolateRight: 'clamp'});
   const op = T > 0 ? Math.min(1, fr / T) : 1;
+  if (s.black) return <AbsoluteFill style={{background: '#000', opacity: op}} />;
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden', opacity: op}}>
       <OffthreadVideo src={staticFile(s.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
-      {s.rec ? <AbsoluteFill style={{boxShadow: 'inset 0 0 160px 40px rgba(20,12,4,0.85)'}} /> : null}
+      {s.rec ? <AbsoluteFill style={{boxShadow: 'inset 0 0 180px 60px rgba(0,0,0,0.75)'}} /> : null}
     </AbsoluteFill>
   );
 };
@@ -89,7 +90,7 @@ const DateCap: React.FC<{o: Over; d: number}> = ({o, d}) => {
   return (
     <AbsoluteFill>
       <TopShade o={a} />
-      <div style={{position: 'absolute', left: 50, right: 50, top: 230, textAlign: 'center', opacity: a}}>
+      <div style={{position: 'absolute', left: 50, right: 50, top: (o as any).y ?? 230, textAlign: 'center', opacity: a}}>
         <div style={{fontFamily: font, color: GOLD, fontSize: 132, letterSpacing: 10, fontWeight: 700, lineHeight: 1, textShadow: '0 4px 30px #000, 0 0 60px #000'}}>{o.text}</div>
         <div style={{margin: '12px 0'}}><Rule w={170} /></div>
         {o.sub && <div style={{fontFamily: font, color: CREAM, fontSize: 48, letterSpacing: 14, opacity: subA, textShadow: '0 3px 16px #000'}}>{o.sub}</div>}
@@ -315,7 +316,23 @@ const Bridge: React.FC<{o: Over; d: number}> = ({o, d}) => {
 const RecapTag: React.FC<{o: Over; d: number}> = ({o, d}) => {
   const fr = useCurrentFrame();
   const a = Math.min(interpolate(fr, [0, 8], [0, 1], {extrapolateRight: 'clamp'}), interpolate(fr, [d - 8, d], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
-  return <div style={{position: 'absolute', top: 190, left: 50, opacity: a, fontFamily: font, color: '#f3e2c0', fontSize: 44, letterSpacing: 10, padding: '8px 24px', border: '2px solid #f3e2c0', background: 'rgba(0,0,0,0.4)'}}>◄◄ {o.text}</div>;
+  return <div style={{position: 'absolute', top: 190, left: 50, opacity: a, fontFamily: font, color: '#f3e2c0', fontSize: 36, letterSpacing: 12, padding: '6px 0', borderBottom: '2px solid #f3e2c0'}}>{o.text}</div>;
+};
+
+/* film title card (v2): over the start of the bridge clip, after the "previously" recap */
+const TitleCard: React.FC<{o: Over; d: number}> = ({o, d}) => {
+  const fr = useCurrentFrame();
+  const a = Math.min(interpolate(fr, [0, 14], [0, 1], {extrapolateRight: 'clamp'}), interpolate(fr, [d - 14, d], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const sp = interpolate(fr, [0, d], [14, 20]);
+  return (
+    <AbsoluteFill style={{background: `rgba(0,0,0,${0.45 * a})`, justifyContent: 'center', alignItems: 'center'}}>
+      <div style={{textAlign: 'center', opacity: a, fontFamily: font, marginTop: 120}}>
+        <div style={{color: GOLD, fontSize: 120, fontWeight: 700, letterSpacing: sp, textShadow: '0 4px 40px #000'}}>{o.text}</div>
+        <div style={{margin: '22px 0'}}><Rule w={200} /></div>
+        <div style={{color: CREAM, fontSize: 52, letterSpacing: 6, fontWeight: 700, textShadow: '0 3px 20px #000'}}>{o.sub}</div>
+      </div>
+    </AbsoluteFill>
+  );
 };
 
 const renderOver = (o: Over) => {
@@ -332,6 +349,7 @@ const renderOver = (o: Over) => {
     case 'subend': return <><SubscribeEnd d={d} centered /><NextPart o={o} /></>;
     case 'hook': return <Hook o={o} d={d} />;
     case 'bridge': return <Bridge o={o} d={d} />;
+    case 'title9': return <TitleCard o={o} d={d} />;
     case 'recaptag': return <RecapTag o={o} d={d} />;
     case 'timeline': return <Timeline o={o as any} d={d} />;
     case 'countdown': return <Countdown o={o} d={d} />;
