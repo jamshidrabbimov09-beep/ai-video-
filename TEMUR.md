@@ -338,3 +338,8 @@ words, and list the hard names for the user to listen for.
   `src/Part9.tsx` (OffthreadVideo shots, Bridge, RecapTag, Timeline, Countdown "5 OY"); `edit/build_part9.sh` (more voice reverb, as asked).
 - Export `video/exports/part9_elchi_va_toy_1080p*.mp4` (128 s, ~82 MB, -14 LUFS). Cover `instagram/cover_part9.png` ("BUZING!"), caption `instagram/post_part9.md`.
 - Next: Part 10 "Oxirgi yurish" (winter 1404-05, Otrar, death 17/18 Feb 1405), then 11 Shohruh and Ulug'bek. Same all-video workflow.
+- v2 (2026-12-06, user's review): no subtitles (film style), "OLDINGI QISMDA" recap moved to the very start (Part 8 re-rendered with
+  `nosub` prop + Part 8 narrator raw voice, no old song), title card "AMIR TEMUR / 9-QISM", "BUZING!" and "1404 SAMARQAND" on black,
+  every Veo clip used once, Temur's pointing (clip 4 at 2.3 s) lands on the shout, clip 1 only 0-6 s (Veo made the horse walk backwards later).
+  OLD SERIES SONG DROPPED: new score synthesized in numpy `edit/music9_synth.py` -> `edit/music9_new.wav` (dutar pluck, nay, doira, pads,
+  sections follow the timeline). ElevenLabs Music via Composio needs the user's own ElevenLabs connection (not set up).
