@@ -16,17 +16,15 @@ if [[ $STAGE == all || $STAGE == prep ]]; then
 fi
 
 if [[ $STAGE == all || $STAGE == audio ]]; then
-  [[ -f out/ir.wav ]] || python3 edit/make_ir.py out/ir.wav
+  # v3 (2026-12-06): broadcast voice matched to the reference (@historyofuzb): warmer low end, softer highs, firm compression,
+  # NO reverb/echo. Under it: Veo's own sound (ducked) and a very low ambient bed (no melody). Click + bell on the subscribe card.
   T=$(total)
-  ffmpeg -v error -y -i public/voice9/voice_p9.wav -i edit/music_p9.wav -i edit/sfx_p9.wav -i out/ir.wav -i edit/veo9.wav -filter_complex "
-    [0:a]aresample=44100,highpass=f=70,dynaudnorm=f=300:g=7:p=0.9,equalizer=f=3200:t=q:w=1.1:g=2.5,equalizer=f=8000:t=q:w=0.8:g=1.5,apad=whole_dur=$T,asplit=2[vd][vw];
-    [vw][3:a]afir=dry=0:wet=10,volume=0.24,highpass=f=200[wet];
-    [vd][wet]amix=inputs=2:normalize=0:duration=first,asplit=3[v][vk][vk2];
-    [1:a]aresample=44100,dynaudnorm=f=700:g=15:p=0.85:m=8,highpass=f=45,equalizer=f=95:t=q:w=0.9:g=-3,volume=0.55,afade=t=in:d=1.5,apad=whole_dur=$T[m];
-    [m][vk]sidechaincompress=threshold=0.04:ratio=1.8:attack=40:release=900:makeup=1[md];
+  ffmpeg -v error -y -i public/voice9/voice_p9.wav -i edit/music_p9.wav -i edit/sfx_p9.wav -i edit/veo9.wav -filter_complex "
+    [0:a]aresample=44100,highpass=f=70,equalizer=f=220:t=q:w=1.0:g=-4.5,equalizer=f=2600:t=h:w=2000:g=-6,equalizer=f=5500:t=h:w=4000:g=-5,lowpass=f=11000,deesser=i=0.4,acompressor=threshold=0.05:ratio=5:attack=5:release=120:makeup=3,apad=whole_dur=$T,asplit=3[v][k1][k2];
+    [3:a]aresample=44100,highpass=f=40,volume=0.85,apad=whole_dur=$T[vo0];[vo0][k1]sidechaincompress=threshold=0.04:ratio=3:attack=25:release=600:makeup=1[veo];
+    [1:a]aresample=44100,lowpass=f=140,volume=0.3,apad=whole_dur=$T[b0];[b0][k2]sidechaincompress=threshold=0.04:ratio=2:attack=60:release=900:makeup=1[bed];
     [2:a]aresample=44100,volume=0.45[s];
-    [4:a]aresample=44100,highpass=f=40,volume=0.9,apad=whole_dur=$T[vo0];[vo0][vk2]sidechaincompress=threshold=0.05:ratio=2.5:attack=30:release=700:makeup=1[veo];
-    [v][md][s][veo]amix=inputs=4:normalize=0:duration=longest,atrim=0:$T,afade=t=out:st=$(python3 -c "print($T-2.5)"):d=2.5,loudnorm=I=-14:TP=-1.0:LRA=11,volume=1.6dB,alimiter=limit=0.89:level=false" \
+    [v][veo][bed][s]amix=inputs=4:normalize=0:duration=longest,atrim=0:$T,afade=t=out:st=$(python3 -c "print($T-2.0)"):d=2.0,loudnorm=I=-14:TP=-1.0:LRA=9,alimiter=limit=0.89:level=false" \
     -ac 2 -ar 44100 -c:a aac -b:a 192k out/audio_p9.m4a
 fi
 

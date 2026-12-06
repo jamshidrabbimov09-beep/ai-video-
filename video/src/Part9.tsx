@@ -38,7 +38,8 @@ type Over = {k: string; t0: number; t1: number; text?: string; sub?: string; sub
 const ShotView: React.FC<{s: Shot; T: number}> = ({s, T}) => {
   const fr = useCurrentFrame();
   const dur = Math.max(1, f(s.t1) - f(s.t0) + T);
-  const z = s.rec ? 1.0 : interpolate(fr, [0, dur], [1.0, 1.035], {extrapolateRight: 'clamp'});
+  // v3 clean cut: clips play untouched; only the held last shot gets a slow push
+  const z = (edit as any).clean ? ((s as any).tag?.startsWith('qish') ? interpolate(fr, [0, dur], [1.0, 1.06], {extrapolateRight: 'clamp'}) : 1.0) : s.rec ? 1.0 : interpolate(fr, [0, dur], [1.0, 1.035], {extrapolateRight: 'clamp'});
   const op = T > 0 ? Math.min(1, fr / T) : 1;
   if (s.black) return <AbsoluteFill style={{background: '#000', opacity: op}} />;
   return (
@@ -366,7 +367,7 @@ export const Part9: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {shots.map((s, i) => {
-        const T = i === 0 ? 0 : XF;
+        const T = i === 0 || (edit as any).clean ? 0 : XF;
         return (
           <Sequence key={i} from={f(s.t0) - T} durationInFrames={f(s.t1) - f(s.t0) + T + 1}>
             <ShotView s={s} T={T} />
@@ -376,8 +377,8 @@ export const Part9: React.FC = () => {
       {shots.filter((s, i) => i > 0 && s.tr === 'dip').map((s, i) => (
         <Sequence key={`d${i}`} from={f(s.t0) - 15} durationInFrames={30}><DipBlack /></Sequence>
       ))}
-      <Dust />
-      <Vignette />
+      {!(edit as any).clean && <Dust />}
+      {!(edit as any).clean && <Vignette />}
       {over.filter((o) => o.k !== 'bars').map((o, i) => (
         <Sequence key={`o${i}`} from={f(o.t0)} durationInFrames={Math.max(1, f(o.t1) - f(o.t0))}>{renderOver(o)}</Sequence>
       ))}
