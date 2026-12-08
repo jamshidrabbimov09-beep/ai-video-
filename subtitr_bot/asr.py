@@ -15,8 +15,10 @@ _HALLU = re.compile(r"(字幕|订阅|點贊|点赞|明镜|打赏|感谢观看|�
 def transcribe(parts, api_key: str, model: str = "whisper-large-v3", language: str = "zh", log=print):
     cues: list[srt.Cue] = []
     for path, offset in parts:
+        last_err = "limit tugagan bo'lishi mumkin"
         for attempt in range(6):
-            with open(path, "rb") as f:
+            try:
+              with open(path, "rb") as f:
                 r = requests.post(
                     GROQ_URL,
                     headers={"Authorization": f"Bearer {api_key}"},
@@ -25,6 +27,11 @@ def transcribe(parts, api_key: str, model: str = "whisper-large-v3", language: s
                           "temperature": "0"},
                     timeout=600,
                 )
+            except requests.exceptions.RequestException as e:
+                log(f"Groq bilan ulanish uzildi ({e}), qayta urinyapman...")
+                time.sleep(10 * (attempt + 1))
+                last_err = e
+                continue
             if r.status_code == 429 or r.status_code >= 500:
                 wait = float(r.headers.get("retry-after", 20 * (attempt + 1)))
                 log(f"Groq band, {int(wait)} s kutyapman...")
@@ -34,7 +41,7 @@ def transcribe(parts, api_key: str, model: str = "whisper-large-v3", language: s
                 raise RuntimeError(f"Groq xato {r.status_code}: {r.text[:300]}")
             break
         else:
-            raise RuntimeError("Groq javob bermadi (limit tugagan bo'lishi mumkin)")
+            raise RuntimeError(f"Groq (ovozni eshitish) javob bermadi: {last_err}")
         for seg in r.json().get("segments", []):
             text = (seg.get("text") or "").strip()
             if not text or _HALLU.search(text):

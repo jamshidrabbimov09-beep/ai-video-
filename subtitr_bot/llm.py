@@ -53,7 +53,10 @@ class LLM:
         last = None
         for attempt in range(6):
             try:
-                text = getattr(self, "_" + self.provider)(system, user)
+                try:
+                    text = getattr(self, "_" + self.provider)(system, user)
+                except requests.exceptions.RequestException as e:
+                    raise _Retry(10 * (attempt + 1), f"{self.provider} bilan ulanish uzildi: {e}")
                 return _parse_json(text)
             except _Retry as e:
                 fb = self.cfg.get("ai", "gemini_fallback_model", fallback="").strip()
@@ -68,7 +71,7 @@ class LLM:
             except (json.JSONDecodeError, ValueError) as e:
                 self.log("AI javobi buzuq chiqdi, qayta so'rayapman...")
                 last = e
-        raise LLMError(f"AI javob bermadi: {last}")
+        raise LLMError(f"Tarjimon AI ({self.provider}) javob bermadi: {last}")
 
     # --- Gemini (Google AI Studio kaliti, bepul limit) ---
     def _gemini(self, system, user):
