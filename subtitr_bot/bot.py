@@ -332,7 +332,7 @@ HELP = ("Salom! Men baza kanaldagi videolarga o'zbekcha subtitr (SRT) tayyorlaym
         "• Serial nomi va qismni yozing: «O'lmas renegade 15»\n"
         "• Yoki videoni to'g'ridan-to'g'ri menga yuboring (izohiga serial nomini yozing)\n"
         "/royxat — bazadagi seriallar\n/yangilash — kanaldagi eski videolarni bazaga qo'shish\n"
-        "/lugat Serial nomi — qahramonlar va siz/sen lug'atini olish")
+        "/lugat Serial nomi — qahramonlar va siz/sen lug'atini olish\n/modellar — ishlatsa bo'ladigan Gemini modellari")
 
 
 @client.on(events.NewMessage(func=lambda e: e.is_private))
@@ -366,6 +366,15 @@ async def on_private(event):
         await event.respond(HELP)
     elif text.startswith("/yangilash"):
         await reindex(event)
+    elif text.startswith("/modellar"):
+        import llm as _llm
+        try:
+            ms = await asyncio.to_thread(_llm.gemini_models, cfg.get("ai", "gemini_api_key", fallback="").strip())
+            ms = [m for m in ms if "gemini" in m and not any(k in m for k in ("tts", "image", "embedding", "audio", "live"))]
+            await event.respond("Sizning kalitingiz bilan ishlaydigan Gemini modellari:\n" + "\n".join(ms[:60]) +
+                                "\n\nsozlamalar.ini dagi gemini_model ga shulardan birini yozing (pro — sifatliroq, flash — tezroq).")
+        except Exception as e:
+            await event.respond(f"Ro'yxatni olib bo'lmadi: {e}")
     elif text.startswith("/royxat"):
         rows = store.series_list()
         if not rows:

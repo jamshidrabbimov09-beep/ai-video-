@@ -62,7 +62,7 @@ class LLM:
                     self.model = fb
                     continue
                 wait = min(e.wait or 15 * (attempt + 1), 120)
-                self.log(f"AI band yoki limit: {int(wait)} s kutyapman...")
+                self.log(f"AI band yoki limit ({e.info[:120]}): {int(wait)} s kutyapman...")
                 time.sleep(wait)
                 last = e
             except (json.JSONDecodeError, ValueError) as e:
@@ -87,7 +87,14 @@ class LLM:
                         wait = float(d["retryDelay"].rstrip("s"))
             except Exception:
                 pass
-            raise _Retry(wait)
+            try:
+                msg = r.json()["error"].get("message", "")
+            except Exception:
+                msg = r.text[:300]
+            if r.status_code == 429 and "limit: 0" in msg:
+                raise LLMError(f"{self.model} modeli bepul limitda yo'q (limit 0). /modellar buyrug'i bilan "
+                               f"boshqa model tanlang. Google javobi: {msg[:300]}")
+            raise _Retry(wait, f"{r.status_code}: {msg[:300]}")
         if r.status_code != 200:
             raise LLMError(f"Gemini xato {r.status_code}: {r.text[:400]}")
         data = r.json()
@@ -137,6 +144,19 @@ class LLM:
 
 
 class _Retry(Exception):
-    def __init__(self, wait):
-        super().__init__(f"retry {wait}")
+    def __init__(self, wait, info=""):
+        super().__init__(info or f"retry {wait}")
         self.wait = wait
+        self.info = info or "band"
+
+
+def gemini_models(key: str):
+    """Kalit bilan ishlaydigan Gemini modellari ro'yxati (matn yozadiganlari)."""
+    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 200},
+                     headers={"x-goog-api-key": key}, timeout=60)
+    r.raise_for_status()
+    out = []
+    for m in r.json().get("models", []):
+        if "generateContent" in m.get("supportedGenerationMethods", []):
+            out.append(m["name"].split("/", 1)[-1])
+    return out
