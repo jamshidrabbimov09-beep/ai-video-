@@ -1,5 +1,4 @@
 telethon>=1.36
-cryptg
 rapidfuzz>=3
 requests
 anthropic
