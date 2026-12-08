@@ -3,3 +3,4 @@ cryptg
 rapidfuzz>=3
 requests
 anthropic
+static-ffmpeg

@@ -1,7 +1,16 @@
 """ffmpeg bilan ishlash: MKV ichidagi subtitr va ovozni ajratish."""
 import json
+import shutil
 import subprocess
 from pathlib import Path
+
+# Kompyuterda ffmpeg bo'lmasa, static-ffmpeg paketi uni o'zi yuklab beradi (birinchi ishga tushishda)
+if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+    try:
+        import static_ffmpeg
+        static_ffmpeg.add_paths()
+    except Exception as _e:  # noqa: F841
+        pass
 
 import srt
 
