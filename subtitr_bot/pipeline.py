@@ -16,6 +16,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def load_cfg():
+    ini = HERE / "sozlamalar.ini"
+    if not ini.exists() and (HERE / "sozlamalar_namuna.ini").exists():
+        shutil.copy(HERE / "sozlamalar_namuna.ini", ini)
     cfg = configparser.ConfigParser()
     cfg.read(HERE / "sozlamalar.ini", encoding="utf-8")
     return cfg

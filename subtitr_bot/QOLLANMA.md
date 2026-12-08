@@ -29,7 +29,7 @@ Bot kompyuteringizda ishlaydi: kompyuter yoniq va `ishga_tushirish.bat` ochiq tu
 1. `subtitr_bot.zip` ni yuklab oling va papkaga chiqaring (masalan `C:\subtitr_bot`).
 2. `ornatish.bat` ni ikki marta bosing. U Python va ffmpeg ni (yo'q bo'lsa) va kerakli kutubxonalarni o'rnatadi.
    Python yoki ffmpeg yangi o'rnatilgan bo'lsa, oynani yopib, `ornatish.bat` ni yana bir marta bosing.
-3. `sozlamalar.ini` ni Bloknot bilan oching va to'ldiring:
+3. `sozlamalar.ini` ni (bo'lmasa, `sozlamalar_namuna.ini` dan nusxa olib) Bloknot bilan oching va to'ldiring:
    - `api_id`, `api_hash`, `bot_token`
    - `baza_kanal` va `srt_kanal`: kanal ochiq bo'lsa `@username`; yopiq bo'lsa ID (-100 bilan boshlanadi).
      ID ni bilmasangiz: bo'sh qoldiring, botni ishga tushirib, baza kanaldan bitta postni botga **forward** qiling,

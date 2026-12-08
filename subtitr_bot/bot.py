@@ -36,7 +36,8 @@ store = Store(DATA / "baza.sqlite")
 if not (API_ID and API_HASH and TOKEN):
     input("sozlamalar.ini da api_id, api_hash va bot_token yozilmagan (QOLLANMA.md, 1-2-qadam). Enter bosing...")
     raise SystemExit(1)
-client = TelegramClient(str(DATA / "bot_sessiya"), API_ID, API_HASH)
+client = TelegramClient(str(DATA / "bot_sessiya"), API_ID, API_HASH,
+                        request_retries=10, connection_retries=None, retry_delay=3, timeout=60)
 pending: dict[str, dict] = {}       # tugmalar uchun vaqtinchalik ma'lumot
 queue: asyncio.Queue = asyncio.Queue()
 baza_id = None
@@ -209,6 +210,50 @@ async def enqueue(chat_id, row):
 
 # ---------------- Ishlovchi ----------------
 
+CHUNK = 512 * 1024
+
+
+async def download(msg, row, path, progress, parts=4):
+    """Katta faylni 4 bo'lakda parallel yuklaydi; uzilsa, to'xtagan joyidan davom etadi."""
+    size = msg.file.size
+    n = (size + CHUNK - 1) // CHUNK
+    with open(path, "wb") as f:
+        f.truncate(size)
+    fh = open(path, "r+b")
+    got = {"b": 0}
+    state = {"msg": msg}
+    bounds = [(n * k // parts, n * (k + 1) // parts) for k in range(parts)]
+
+    async def worker(a, b):
+        i, fails = a, 0
+        while i < b:
+            try:
+                async for data in client.iter_download(state["msg"].media, offset=i * CHUNK, request_size=CHUNK,
+                                                       chunk_size=CHUNK, limit=b - i, file_size=size):
+                    fh.seek(i * CHUNK)
+                    fh.write(data)
+                    got["b"] += len(data)
+                    progress(got["b"], size)
+                    i += 1
+                    fails = 0
+                    if i >= b:
+                        break
+            except Exception as e:
+                fails += 1
+                log(f"Yuklashda uzilish ({fails}): {e!r}")
+                if fails > 20:
+                    raise RuntimeError(f"Telegram'dan yuklab bo'lmadi: {e}")
+                await asyncio.sleep(min(5 * fails, 60))
+                if "FileReference" in type(e).__name__ or "reference" in str(e).lower():
+                    m = await client.get_messages(row["chat_id"], ids=row["msg_id"])
+                    if m and m.file:
+                        state["msg"] = m
+
+    try:
+        await asyncio.gather(*(worker(a, b) for a, b in bounds if b > a))
+    finally:
+        fh.close()
+
 busy = {"on": False}
 
 
@@ -243,7 +288,7 @@ async def worker():
                 loop.create_task(show(f"📥 Yuklab olinmoqda: {pct}% ({mb(cur)} / {mb(total)})"))
 
             await show("📥 Yuklab olinmoqda: 0%", force=True)
-            await client.download_media(msg, file=str(video), progress_callback=dl_progress)
+            await download(msg, row, video, dl_progress)
 
             out_dir = DATA / "srt"
             out_dir.mkdir(exist_ok=True)
