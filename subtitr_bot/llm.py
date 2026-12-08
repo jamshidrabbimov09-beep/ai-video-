@@ -31,7 +31,7 @@ class LLM:
         self.log = log
         if self.provider == "gemini":
             self.key = cfg.get("ai", "gemini_api_key", fallback="").strip()
-            self.model = cfg.get("ai", "gemini_model", fallback="gemini-2.5-pro").strip()
+            self.model = cfg.get("ai", "gemini_model", fallback="gemini-3.8-flash").strip()
         elif self.provider == "claude":
             self.key = cfg.get("ai", "claude_api_key", fallback="").strip()
             self.model = cfg.get("ai", "claude_model", fallback="claude-opus-5-5").strip()
