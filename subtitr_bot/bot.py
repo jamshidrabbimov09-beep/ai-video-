@@ -464,6 +464,14 @@ async def resolve(value):
 
 async def main():
     global baza_id, srt_id
+    import socket
+    lock = socket.socket()
+    try:
+        lock.bind(("127.0.0.1", 47391))  # ikkinchi nusxa ishga tushmasin
+    except OSError:
+        log("Bot allaqachon ishlab turibdi (ikkinchi nusxa yopildi).")
+        return
+    main.lock = lock
     if not (API_ID and API_HASH and TOKEN):
         raise SystemExit("sozlamalar.ini da api_id, api_hash va bot_token ni yozing (QOLLANMA.md ga qarang).")
     await client.start(bot_token=TOKEN)
